@@ -1,5 +1,5 @@
 {
-  "name": "undirantai",
+  "name": "undilegit",
   "version": "1.0.0",
   "description": "A simulated election on a real in-browser Ethereum chain: secret votes anyone can verify, and an open ledger of campaign money. Portfolio demo.",
   "type": "module",

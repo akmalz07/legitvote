@@ -11,7 +11,7 @@ const g = (k) => { k = mod(k); return k === 0n ? O : G.multiply(k); };
 const enc = (p) => p.toBytes(true);
 const PT = 33, SC = 32;
 /** Hash to a scalar. Everything a proof depends on goes in here. */
-export const hashScalar = (label, ...parts) => mod(toBig(sha256(concat(utf8(`UndiRantai/${label}`), ...parts))));
+export const hashScalar = (label, ...parts) => mod(toBig(sha256(concat(utf8(`UndiLegit/${label}`), ...parts))));
 export const rawak = () => { for (;;) { const k = mod(toBig(crypto.getRandomValues(new Uint8Array(32)))); if (k) return k; } };
 
 // ---------- one encrypted 0 or 1 ----------

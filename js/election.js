@@ -10,7 +10,7 @@ export const Undi = new Kontrak(UndiABI), Dana = new Kontrak(DanaABI);
 const n = CALON.length;
 
 // Demo keys are derived from public labels so that everyone sees the same election. Never do this for real.
-const kunci = (peranan, i = 0) => sha256(utf8(`undirantai-demo:${peranan}:${i}`));
+const kunci = (peranan, i = 0) => sha256(utf8(`undilegit-demo:${peranan}:${i}`));
 const senarai = (peranan, j) => Array.from({ length: j }, (_, i) => kunci(peranan, i));
 export const KUNCI = {
   pegawai: kunci("pegawai"), nod: senarai("nod", NOD.length), pemegang: senarai("pemegang", PEMEGANG.length),

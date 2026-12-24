@@ -5,7 +5,7 @@ import {
 } from "./vendor/eth.js";
 import { hex, unhex } from "./abi.js";
 
-const common = createCustomCommon({ chainId: 13370, name: "undirantai" }, Mainnet, { hardfork: Hardfork.Paris });
+const common = createCustomCommon({ chainId: 13370, name: "undilegit" }, Mainnet, { hardfork: Hardfork.Paris });
 export const KUORUM = 3;
 const GAS_LIMIT = 30_000_000n, GAS_PRICE = 1_000_000_000n;
 export const blockOpts = { common, setHardfork: false };
