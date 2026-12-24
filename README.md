@@ -1,4 +1,4 @@
-# UndiLegit
+# LegitVote
 
 **Simulasi pilihan raya di atas blockchain.** Undi sulit yang boleh disemak oleh pengundi, dan lejar dana kempen yang terbuka. Kedua-duanya masuk ke rantaian blok yang sama, terus dalam pelayar.
 

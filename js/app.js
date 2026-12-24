@@ -18,7 +18,7 @@ const RALAT = {
 const AMARAN = { 1: "Belanja melebihi had RM200,000", 2: "Derma daripada satu pihak melebihi RM50,000", 3: "Belanja melebihi derma yang direkodkan" };
 
 // ---------- saved state: only what this visitor added ----------
-const STOR = "undilegit-v1";
+const STOR = "legitvote-v1";
 const kosong = () => ({ blok: [], dok: {}, resit: null, hujung: "" });
 let simpanan = kosong();
 try { simpanan = { ...kosong(), ...JSON.parse(localStorage.getItem(STOR)) }; } catch { /* a private window still works, it just forgets */ }
