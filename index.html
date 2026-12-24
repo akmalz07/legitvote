@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UndiRantai</title>
+<meta name="claude:search" content="A simulated election in Malay that runs on a real in-browser Ethereum chain. Mark a ballot paper, encrypt it, get a tracking code and check it was counted; follow campaign donations and spending with limit warnings; open the count with two of three key holders; and try to cheat to see what is caught. White ballot paper on indigo ink. Also known as a verifiable e-voting or blockchain voting demo.">
+<meta name="description" content="Simulasi pilihan raya di atas blockchain: undi sulit yang boleh disemak, dan dana kempen yang terbuka. Semua data rekaan.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="atas">
+  <div class="lebar kepala">
+    <a class="jenama" href="#undi"><img src="favicon.svg" alt="" width="34" height="34">UndiRantai</a>
+    <nav class="scroll" id="nav" aria-label="Bahagian">
+      <a href="#undi">Undi</a><a href="#dana">Dana kempen</a><a href="#kiraan">Kiraan</a><a href="#rantaian">Rantaian</a><a href="#tipu">Cuba tipu</a><a href="#cara">Cara dan had</a>
+    </nav>
+  </div>
+  <div class="lebar">
+    <div class="scroll rantai" id="rantai" aria-label="Blok dalam rantaian, terkini di kanan"></div>
+    <p class="kaki-rantai"><span id="status" role="status">Memuatkan rantaian…</span><span class="petunjuk"><i class="t-undi"></i>undi <i class="t-dana"></i>dana <i class="t-urus"></i>urusan</span></p>
+  </div>
+</header>
+
+<main class="lebar">
+
+<section id="p-undi" class="pane">
+  <div class="tajuk"><h1>Undi anda sulit. Bukti ia dikira, terbuka.</h1>
+  <p>Pilihan raya rekaan bagi kerusi Kuala Rantai. Pangkah satu calon, simpan kod jejak, kemudian semak sendiri bahawa undi itu ada dalam rantaian.</p></div>
+  <div class="dua">
+    <form class="kertas" id="kertas" aria-label="Kertas undi">
+      <div class="kertas-kepala"><strong>Kertas undi</strong><span>P.000 Kuala Rantai</span></div>
+      <p class="arahan">Tandakan satu petak sahaja</p>
+      <div id="calon"></div>
+      <div class="siri" id="siri"></div>
+    </form>
+    <div class="aliran" id="aliran" aria-live="polite"></div>
+  </div>
+  <form class="semak" id="semak">
+    <div><h2>Semak undi saya</h2><p>Tampal kod jejak daripada resit. Sesiapa boleh menyemak kod, tetapi tiada sesiapa boleh melihat pilihannya.</p></div>
+    <div class="baris"><label class="tumbuh">Kod jejak<input id="kod" class="mono" autocomplete="off" spellcheck="false" placeholder="0x…"></label><button class="btn">Semak</button></div>
+    <div id="hasil-semak" aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="p-dana" class="pane">
+  <div class="tajuk"><h1 id="dana-tajuk">Dana kempen</h1><p id="dana-sub"></p></div>
+  <div id="dana-calon"></div>
+  <div class="dua lejar">
+    <div>
+      <div class="baris rapat"><h2 class="tumbuh">Lejar</h2><label>Calon<select id="dana-tapis"></select></label></div>
+      <div class="scroll"><table class="stack" id="lejar"><thead><tr><th>No.</th><th>Calon</th><th>Pihak</th><th class="n">Jumlah</th><th>Dokumen</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <aside>
+      <div id="rekod-butir" class="petak"></div>
+      <form id="rekod-baharu" class="petak">
+        <h2>Tambah rekod</h2>
+        <p>Anda bertindak sebagai ejen calon. Rekod ditandatangani dan tidak boleh dipadam selepas itu.</p>
+        <div class="grid2">
+          <label>Calon<select id="rb-calon"></select></label>
+          <label>Jenis<select id="rb-jenis"><option value="1">Derma masuk</option><option value="2" selected>Belanja keluar</option></select></label>
+          <label>Penderma atau pembekal<input id="rb-nama" maxlength="60" required value="Percetakan Seri Rantai"></label>
+          <label>Jumlah (RM)<input id="rb-rm" inputmode="decimal" required value="12500"></label>
+        </div>
+        <label>Teks dokumen<textarea id="rb-teks" rows="2" maxlength="600" required>Invois PSR-1240. 5,000 risalah. RM12,500.00.</textarea></label>
+        <button class="btn">Tandatangan dan catat</button>
+        <p class="ralat" id="rb-ralat" role="alert"></p>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<section id="p-kiraan" class="pane">
+  <div class="tajuk"><h1 id="kira-tajuk">Kira tanpa membuka satu undi pun</h1>
+  <p>Undi sulit dicampur dalam keadaan masih sulit. Hanya jumlahnya dibuka, dan hanya apabila dua daripada tiga pemegang kunci bersetuju.</p></div>
+  <ol class="langkah" id="kira"></ol>
+</section>
+
+<section id="p-rantaian" class="pane">
+  <div class="tajuk"><h1>Setiap undi dan setiap ringgit, blok demi blok</h1>
+  <p>Setiap blok membawa cap jari blok sebelumnya. Ubah satu huruf dalam blok lama dan semua sambungan selepasnya putus.</p></div>
+  <div class="nod" id="nod"></div>
+  <div class="dua sempit">
+    <div class="petak" id="blok-butir"></div>
+    <div class="petak"><h2>Jadi nod sendiri</h2><p>Pelayar anda boleh bermula dari blok 0, menyemak setiap meterai dan menjalankan semula setiap transaksi.</p><button class="btn" id="main-semula">Semak seluruh rantaian</button><div id="hasil-semula" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section id="p-tipu" class="pane">
+  <div class="tajuk"><h1>Cuba tipu pilihan raya ini</h1>
+  <p>Setiap serangan benar-benar dijalankan pada salinan rantaian. Kebanyakannya gagal. Satu berjaya, dan itu sebabnya kod jejak penting.</p></div>
+  <form class="sejarah" id="sejarah">
+    <div>
+      <h2>Tulis semula sejarah</h2>
+      <label>Apa yang diubah<select id="sj-apa"></select></label>
+      <fieldset><legend>Kuasa penyerang</legend>
+        <label class="pilih"><input type="radio" name="tahap" value="1" checked><span>Ubah data pada satu nod sahaja</span></label>
+        <label class="pilih"><input type="radio" name="tahap" value="2"><span>Kira semula cap jari blok juga</span></label>
+        <label class="pilih"><input type="radio" name="tahap" value="3"><span>Berpakat dengan 3 daripada 4 nod</span></label>
+      </fieldset>
+      <button class="btn">Jalankan serangan</button>
+    </div>
+    <div class="sj-hasil" id="sj-hasil" aria-live="polite"></div>
+  </form>
+  <div class="serangan" id="serangan"></div>
+</section>
+
+<section id="p-cara" class="pane">
+  <div class="tajuk"><h1>Apa yang sebenar, apa yang disimulasi</h1><p>UndiRantai ialah projek pembelajaran. Ia bukan sistem untuk pilihan raya sebenar.</p></div>
+  <div class="dua sama">
+    <div><h2>Sebenar</h2><ul class="senarai">
+      <li><b>Dua kontrak pintar Solidity</b>, <code>Undi.sol</code> dan <code>Dana.sol</code>, dijalankan oleh EthereumJS dalam pelayar anda.</li>
+      <li><b>Transaksi dan blok Ethereum</b> dengan tandatangan secp256k1, cap jari Keccak-256 dan pelaksanaan semula penuh.</li>
+      <li><b>Undi sulit ElGamal</b> dengan bukti sifar pengetahuan bahawa setiap petak ialah 0 atau 1 dan jumlahnya tepat satu.</li>
+      <li><b>Kunci 2 daripada 3</b>. Kunci penuh tidak pernah dicantum di mana-mana.</li>
+    </ul></div>
+    <div><h2>Disimulasi</h2><ul class="senarai">
+      <li><b>Rangkaian.</b> Empat nod itu ialah empat kunci meterai dalam pelayar anda, bukan empat komputer berasingan. Rantaian ini tidak disiarkan ke rangkaian awam, dan perubahan anda hanya disimpan dalam pelayar ini.</li>
+      <li><b>Identiti dan kunci.</b> Kunci demo dijana daripada label awam supaya semua orang melihat pilihan raya yang sama. Jadi undi dalam demo ini tidak benar-benar rahsia.</li>
+      <li><b>Data.</b> Kerusi, parti, calon, penderma, pembekal dan jumlah semuanya rekaan.</li>
+      <li><b>Had penderma RM50,000</b> ialah peraturan demo. Had belanja RM200,000 bagi calon Parlimen ialah <a href="https://www.thestar.com.my/news/nation/2026/02/27/spending-cap-for-candidates">had semasa yang sebenar</a>, yang sedang dikaji semula.</li>
+    </ul></div>
+  </div>
+  <h2>Yang tidak diselesaikan oleh blockchain</h2>
+  <div class="had">
+    <div><h3>Paksaan dan beli undi</h3><p>Di rumah, seseorang boleh berdiri di belakang anda. Tirai di pusat mengundi melindungi anda, kod tidak.</p></div>
+    <div><h3>Telefon berhasad</h3><p>Peranti boleh menukar pilihan sebelum disulitkan. Butang Uji menangkapnya, tetapi hanya jika cukup ramai menguji.</p></div>
+    <div><h3>Siapa yang mengundi</h3><p>Pilihan sulit, tetapi alamat yang sudah mengundi kelihatan pada rantaian. Dua pemegang kunci yang berpakat juga boleh membuka undi individu.</p></div>
+    <div><h3>Wang tunai di luar lejar</h3><p>Rantaian menjaga rekod yang dimasukkan. Ia tidak tahu tentang derma yang tidak pernah direkodkan.</p></div>
+  </div>
+  <p class="petikan">Pakar masih menasihatkan supaya undi tidak dihantar melalui Internet. Lihat laporan <a href="https://www.nationalacademies.org/news/2018/09/securing-the-vote-new-report">Securing the Vote</a> (National Academies, 2018) dan kertas <a href="https://dspace.mit.edu/handle/1721.1/143858">Going from bad to worse</a> (Park, Specter, Narula dan Rivest, 2021), yang menyimpulkan bahawa blockchain menambah masalah baharu.</p>
+</section>
+</main>
+
+<footer class="lebar bawah"><span>Simulasi. Semua parti, calon dan data adalah rekaan.</span><span id="reset-kotak"><button class="pautan" id="reset">Mula semula simulasi</button></span></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

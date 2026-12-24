@@ -1,0 +1,8 @@
+// Party symbols, drawn as solid stamps the way a ballot paper prints them.
+export const SIMBOL = {
+  tapir: `<path d="M7 30c0-9 8-14 19-14 6 0 9 1 12 3l3-5 3 5c5 1 9 5 11 10 1 3 3 4 3 7s-3 4-5 2c-2-3-6-4-10-3v14h-6v-9H22v9h-6V38c-6 0-9-3-9-8z"/><path d="M21 17c5-1 11-1 15 1v20H21z" fill="var(--kertas)" opacity=".92"/><circle cx="46" cy="25" r="1.6" fill="var(--kertas)"/>`,
+  nanas: `<path d="M32 22c10 0 14 8 14 17S40 57 32 57s-14-9-14-18 4-17 14-17z"/><path d="M32 23C30 15 24 10 17 9c3 3 4 6 4 8-3-1-5 0-7 1 7 0 13 2 18 5zM32 23c2-8 8-13 15-14-3 3-4 6-4 8 3-1 5 0 7 1-7 0-13 2-18 5zM32 23c-4-7-3-13 0-19 3 6 4 12 0 19z"/><path d="M21 30l20 22M19 40l13 15M27 24l19 20M43 30L23 52M45 40L32 55M37 24L18 44" stroke="var(--kertas)" stroke-width="1.8" fill="none"/>`,
+  penyu: `<ellipse cx="32" cy="33" rx="15" ry="18"/><path d="M32 16c-4 0-5-4-5-6 0-4 2-6 5-6s5 2 5 6c0 2-1 6-5 6zM20 23C13 17 7 18 3 24c6 0 11 3 15 7zM44 23c7-6 13-5 17 1-6 0-11 3-15 7zM21 45c-5 2-8 6-8 11 5-1 9-3 12-7zM43 45c5 2 8 6 8 11-5-1-9-3-12-7z"/><path d="M32 22l7 5v9l-7 5-7-5v-9zM32 15v7M39 27l7-3M39 36l7 4M32 41v10M25 36l-7 4M25 27l-7-3" stroke="var(--kertas)" stroke-width="1.8" fill="none"/>`,
+  cawan: `<path d="M11 24h36v14c0 9-6 15-14 15h-8c-8 0-14-6-14-15z"/><path d="M47 28h3c5 0 7 3 7 7s-3 8-8 8h-4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M6 57h46" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M21 18c-4-4 4-6 0-11M30 18c-4-4 4-6 0-11M39 18c-4-4 4-6 0-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`,
+};
+export const simbol = (k, nama) => `<svg class="simbol" viewBox="0 0 64 64" fill="currentColor" role="img" aria-label="Simbol ${nama}">${SIMBOL[k]}</svg>`;

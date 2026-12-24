@@ -1,0 +1,28 @@
+{
+  "name": "undirantai",
+  "version": "1.0.0",
+  "description": "A simulated election on a real in-browser Ethereum chain: secret votes anyone can verify, and an open ledger of campaign money. Portfolio demo.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "contract": "node scripts/compile.mjs",
+    "vendor": "node scripts/build_vendor.mjs",
+    "build": "npm run contract && npm run vendor && npm run seed",
+    "test": "node --test scripts/test.mjs",
+    "start": "python3 -m http.server 8000",
+    "seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "@ethereumjs/block": "^10.2.0",
+    "@ethereumjs/common": "^10.2.0",
+    "@ethereumjs/rlp": "^10.2.0",
+    "@ethereumjs/tx": "^10.2.0",
+    "@ethereumjs/util": "^10.2.0",
+    "@ethereumjs/vm": "^10.2.0",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "esbuild": "^0.28.2",
+    "solc": "^0.8.30"
+  }
+}
