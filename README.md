@@ -2,6 +2,8 @@
 
 **Simulasi pilihan raya di atas blockchain.** Undi sulit yang boleh disemak oleh pengundi, dan lejar dana kempen yang terbuka. Kedua-duanya masuk ke rantaian blok yang sama, terus dalam pelayar.
 
+Live demo: https://akmalz07.github.io/legitvote/
+
 Semua parti, calon, penderma dan jumlah adalah rekaan. Ini projek pembelajaran, bukan sistem untuk pilihan raya sebenar.
 
 ## Apa yang ia buat
@@ -43,6 +45,10 @@ npm run build    # susun kontrak, pustaka dan rantaian permulaan semula
 ```
 
 `npm run seed` menjana undi permulaan dengan rawak baharu, jadi cap jari blok berubah setiap kali.
+
+## Nama
+
+Projek ini tiada kaitan dengan kertas IEEE [LegitVote: A Blockchain-Based System to Facilitate E-Voting Process](https://ieeexplore.ieee.org/abstract/document/10039527), yang kebetulan memakai nama sama.
 
 ## Lesen
 
